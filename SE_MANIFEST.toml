@@ -1,32 +1,47 @@
 # ============================================================
 # SE_MANIFEST.toml (Repository Declaration)
 # ============================================================
+# validate with:
+# uvx se-manifest-schema validate-manifest --strict
 
-schema = "se-manifest-2"
+schema = "se-manifest-schema"
+schema_version = "0.9.0"
+schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
+
+# === Framework Context ===
+
+[meta]
+framework = "Structural Explainability"
+framework_url = "https://github.com/structural-explainability"
+purpose = "Declares this repository's role in the Structural Explainability ecosystem."
 
 # === Repository Identity ===
 
-[meta]
-name = { repo = "se-mapping-education", kind = "semantic", version = "main" }
-org = "structural-explainability"
-status = "active"
-version = "0.1.0"
-
-[repo]
+[repository]
+organization = "structural-explainability"
+name = "se-mapping-education"
 class = "mapping"
+status = "active"
+since = "2026"
 summary = "Education-domain conformance examples for Structural Explainability mapping rules."
+
+# === Layer Position ===
+
+[layer]
+space = "mapping"
+role = "mapping"
 
 # === Dependency Declarations ===
 
 [depends]
 required = [
-  { repo = "se-constitution", kind = "semantic", version = "main" },
-  { repo = { repo = "se-kernel", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
-  { repo = { repo = "se-mapspec", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repository = "se-constitution", kind = "semantic", version = "main" },
+  { repository = { repository = "se-kernel", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repository = { repository = "se-mapspec", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
 ]
 optional = [
-  { repo = { repo = "se-mapping-education-math", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
-  { repo = { repo = "se-mapping-education-math-g8", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repository = { repository = "se-mapping-education-math", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repository = { repository = "se-mapping-education-math-g8", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
 ]
 
 # === Provided Artifacts ===
@@ -66,10 +81,18 @@ pattern = "se-mapping-{standard}"
 [governance]
 authority = "structural-explainability"
 
+# === Compatibility ===
+
+[compatibility]
+constitution = "se-constitution"
+kernel = "se-kernel"
+mapspec = "se-mapspec"
+
 # === External references ===
 
 [citation]
 cff = "CITATION.cff"
+preferred = "CITATION.cff"
 
 [traceability]
 identifier_map = "none"
